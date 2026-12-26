@@ -17,6 +17,6 @@ Run the private app locally and test desktop and mobile widths (390px/768px/1440
 - [x] Owner approved MIT licensing for this Community Edition only; LICENSE and package metadata added.
 - [x] Reviewed available six commit diffs and checked current code for common credential patterns; no matches found. This is not a comprehensive independent security audit.
 - [x] Owner explicitly approved public release of this standalone Community Edition only.
-- [ ] Verify public visibility after the setting is updated.
+- [x] Public visibility confirmed on 2026-12-26. Separate commercial repositories remained private.
 - Welcome genuine volunteer testing; document actual feedback and fixes. No stars, forks, usage or contributions are claimed before they occur.
 - Any external application remains a separate owner decision.
