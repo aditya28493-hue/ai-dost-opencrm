@@ -1,11 +1,19 @@
 export const stages = ['New','Contacted','Qualified','Won','Lost'];
 export const today = (date=new Date()) => [date.getFullYear(),String(date.getMonth()+1).padStart(2,'0'),String(date.getDate()).padStart(2,'0')].join('-');
-export const newId = () => globalThis.crypto.randomUUID();
+export const newId = () => {
+ if(globalThis.crypto?.randomUUID)return globalThis.crypto.randomUUID();
+ if(!globalThis.crypto?.getRandomValues)throw Error('Secure random IDs unavailable.');
+ const bytes=globalThis.crypto.getRandomValues(new Uint8Array(16));
+ bytes[6]=(bytes[6]&15)|64;bytes[8]=(bytes[8]&63)|128;
+ const hex=Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('');
+ return [hex.slice(0,8),hex.slice(8,12),hex.slice(12,16),hex.slice(16,20),hex.slice(20)].join('-');
+};
 const clean = (value, max=120) => typeof value==='string'?value.trim().slice(0,max):'';
 const dateOkay = value => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(Date.parse(value)) && new Date(value).toISOString().slice(0,10) === value;
 export function validateLead(input) {
   const name=clean(input.name), business=clean(input.business), phone=clean(input.phone,24);
-  const amount=Number(input.amount ?? 0);
+  const rawAmount=input.amount??0;
+  const amount=typeof rawAmount==='number'||typeof rawAmount==='string'?Number(rawAmount):NaN;
   if(!name || !business) throw Error('Name and business are required.');
   if(!stages.includes(input.stage)) throw Error('Invalid stage.');
   if(!Number.isFinite(amount)||amount<0||amount>1e12) throw Error('Enter a valid non-negative deal value.');

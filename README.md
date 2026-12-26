@@ -1,5 +1,5 @@
 # AI Dost OpenCRM — Community Edition
-**Version 0.2.0 | private pre-release | independent prototype**
+**Version 0.3.0 | private pre-release | independent prototype**
 
 A no-dependency browser-based CRM for small businesses and independent developers. It is a new implementation, not a copy of the existing commercial AutoTrack CRM. All initial sample records are fictional.
 
@@ -13,11 +13,14 @@ Open http://127.0.0.1:8080. No API key, paid service, installation or account is
 npm test
 ```
 
+## Offline browser test
+Run `node scripts/build-preview.mjs` to create a single local HTML preview. Open it in your browser (do not host it publicly). It has a separate local storage key and only synthetic examples. Some browsers restrict file URL storage; for reliable persistence use the loopback server above. Desktop and mobile visual testing is still pending.
+
 ## Features
 - Lead creation, editing, removal, search, pipeline stage filters, deal values and due follow-ups.
 - Dashboard with open leads, open pipeline value, won deal value and follow-up counts.
 - Employee records and date-based attendance.
-- Local browser persistence, CSV export, JSON backup/restore, and clear/reset controls.
+- Local browser persistence, CSV export, JSON backup/restore, and clear/reset controls. Corrupt saved data is protected from accidental overwrite and can be downloaded for recovery.
 - Responsive orange/charcoal UI, English/Hindi interface switch, and keyboard navigation landmarks.
 - Language preference is saved locally; exports keep stable English field names for compatibility.
 

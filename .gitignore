@@ -6,3 +6,6 @@ node_modules/
 *.db
 opencrm-backup.json
 opencrm-leads.csv
+
+OpenCRM-Private-Preview.html
+opencrm-recovery-original.txt

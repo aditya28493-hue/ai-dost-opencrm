@@ -1,7 +1,6 @@
-# Validation report — v0.2.0
-- Node test suite: 16 passed, 0 failed (data model, input validation, backup integrity, CSV injection precautions, localization keys).
-- JavaScript syntax checks: app.js, model.js and i18n.js passed.
-- Static HTTP smoke check: HTML, CSS and all three JavaScript modules returned HTTP 200 using the local server.
-- Browser UI testing: not completed. The execution environment has a Chromium launcher but not the browser executable. No claim of verified end-to-end, accessibility or mobile rendering.
-- Security review: basic application-level source review and automated regression tests only. No independent penetration test or production certification.
-- Release stage: private local prototype; no public release, no customer data, no authentication or production cloud backend.
+# Validation report — v0.3.0
+- Node test suite: 23 passed, 0 failed (including storage corruption recovery, save failures, localization, validation, and offline bundle).
+- JavaScript syntax checks: all modules passed. Offline preview script parses, includes matching CSP hashes and distinct storage key.
+- Source security review: no network requests or external credentials, textContent-based display, validation, confirmed destructive actions, protected corrupt storage and export. No actual independent penetration test.
+- Real browser and mobile testing: still pending. The execution environment has no working Chromium binary. The generated private portable HTML is provided for manual testing. Browser file URL persistence may be restricted; loopback remains the recommended test method.
+- Prototype only; no login, tenant isolation or encryption. Do not handle real customer or employee information.

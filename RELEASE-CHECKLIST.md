@@ -1,5 +1,6 @@
 # Private pre-release checklist
 ## Manual browser acceptance (pending)
+The generated portable HTML can be opened directly; use the loopback server for reliable storage persistence. Test only fictional data.
 Run the private app locally and test desktop and mobile widths (390px/768px/1440px).
 - Switch English → Hindi → English in every view and reload to confirm the selected language persists.
 - Verify user-entered names and notes remain unchanged across languages.

@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {databaseKey,loadWorkspace,saveWorkspace} from '../src/storage.js';
+import {demo} from '../src/model.js';
+const storage=(raw=null)=>{let state=raw;return {getItem:()=>state,setItem:(_k,v)=>{state=v;},raw:()=>state};};
+test('first run sample data and valid workspace load',()=>{const s=storage();assert.equal(loadWorkspace(s).recovery,null);const d=demo();saveWorkspace(s,d);assert.deepEqual(loadWorkspace(s).db,d);});
+test('corrupt local data is preserved and ordinary save rejected',()=>{const original='{invalid';const s=storage(original);const result=loadWorkspace(s);assert.equal(result.recovery.raw,original);assert.throws(()=>saveWorkspace(s,demo(),{recovery:result.recovery}));assert.equal(s.raw(),original);});
+test('explicit replacement recovery succeeds',()=>{const s=storage('broken');const r=loadWorkspace(s);const d=demo();saveWorkspace(s,d,{recovery:r.recovery,replace:true});assert.deepEqual(loadWorkspace(s).db,d);});
+test('unavailable storage does not pretend save succeeded',()=>{const s={getItem(){throw Error('blocked');},setItem(){throw Error('quota');}};assert.equal(loadWorkspace(s).recovery.reason,'unavailable');assert.throws(()=>saveWorkspace(s,demo(),{replace:true}));});
+test('invalid data is rejected before writing',()=>{const s=storage('old');assert.throws(()=>saveWorkspace(s,{version:0}));assert.equal(s.raw(),'old');});

@@ -15,3 +15,4 @@ test('import ignores unexpected properties and caps text length',()=>{const l=va
 test('backup rejects missing IDs and invalid ID types',()=>{const db=demo();assert.throws(()=>sanitizeDatabase({...db,leads:[{...db.leads[0],id:''}]}));assert.throws(()=>sanitizeDatabase({...db,leads:[{...db.leads[0],id:1}]}));});
 test('CSV protects formulas with whitespace and control-character prefixes',()=>{const s=csv([{...base,name:'  =1+1',notes:'\tplain'}]);assert.ok(s.includes('"\'  =1+1"'));assert.ok(s.includes('"\'\tplain"'));});
 test('object-valued required text fields are rejected',()=>{assert.throws(()=>validateLead({...base,name:{fake:'data'}}));});
+test('reject non-numeric type for deal value',()=>{assert.throws(()=>validateLead({...base,amount:true}));assert.throws(()=>validateLead({...base,amount:[]}));});
