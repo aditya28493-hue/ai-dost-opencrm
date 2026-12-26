@@ -1,0 +1,8 @@
+node_modules/
+.env
+.env.*
+*.log
+*.sqlite
+*.db
+opencrm-backup.json
+opencrm-leads.csv

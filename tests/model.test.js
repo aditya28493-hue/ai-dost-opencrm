@@ -1,0 +1,14 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {validateLead,validateEmployee,validateAttendance,sanitizeDatabase,metrics,csv,demo} from '../src/model.js';
+const base={name:'Demo User',business:'Demo Shop',stage:'New',amount:1200,followUp:'2026-12-26'};
+test('lead normalization and stable ID',()=>{const l=validateLead({...base,id:'x',name:'  Demo User '});assert.equal(l.id,'x');assert.equal(l.name,'Demo User');});
+test('reject missing business, invalid stage and negative amount',()=>{for(const patch of [{business:''},{stage:'Unknown'},{amount:-1},{amount:Infinity},{followUp:'2026-02-30'}])assert.throws(()=>validateLead({...base,...patch}));});
+test('employee validation',()=>{assert.throws(()=>validateEmployee({name:'',role:'Sales'}));assert.equal(validateEmployee({name:'Demo',role:'Sales'}).role,'Sales');});
+test('attendance requires existing employee and valid date/status',()=>{const es=[{id:'1',name:'Demo',role:'Sales'}];assert.deepEqual(validateAttendance({employeeId:'1',date:'2026-12-26',status:'Present'},es),{employeeId:'1',date:'2026-12-26',status:'Present'});assert.throws(()=>validateAttendance({employeeId:'2',date:'2026-12-26',status:'Present'},es));assert.throws(()=>validateAttendance({employeeId:'1',date:'2026-12-26',status:'unknown'},es));});
+test('dashboard sums open and won independently',()=>{const db={leads:[{...base,amount:1000},{...base,stage:'Won',amount:2000},{...base,stage:'Lost',amount:3000}]};assert.deepEqual(metrics(db,'2026-12-26'),{active:1,pipeline:1000,won:2000,due:1});});
+test('CSV escapes quotes and formula payloads',()=>{const s=csv([{...base,name:'=1+1',notes:'hello "world"'}]);assert.ok(s.includes('"\'=1+1"'));assert.ok(s.includes('"hello ""world"""'));});
+test('backup round trip preserves demo records',()=>{const db=demo();assert.deepEqual(sanitizeDatabase(JSON.parse(JSON.stringify(db))),db);});
+test('backup rejects duplicate leads and orphan attendance',()=>{const db=demo();assert.throws(()=>sanitizeDatabase({...db,leads:[db.leads[0],db.leads[0]]}));assert.throws(()=>sanitizeDatabase({...db,attendance:[{employeeId:'unknown',date:'2026-12-26',status:'Present'}]}));});
+test('backup rejects unsupported schema and duplicate attendance',()=>{const db=demo(),a={employeeId:'employee-demo',date:'2026-12-26',status:'Present'};assert.throws(()=>sanitizeDatabase({...db,version:2}));assert.throws(()=>sanitizeDatabase({...db,attendance:[a,a]}));});
+test('import ignores unexpected properties and caps text length',()=>{const l=validateLead({...base,admin:true,notes:'x'.repeat(1500)});assert.equal(l.admin,undefined);assert.equal(l.notes.length,1000);});

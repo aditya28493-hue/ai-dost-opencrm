@@ -1,0 +1,54 @@
+export const stages = ['New','Contacted','Qualified','Won','Lost'];
+export const today = () => new Date().toLocaleDateString('en-CA');
+export const newId = () => globalThis.crypto.randomUUID();
+const clean = (value, max=120) => String(value ?? '').trim().slice(0,max);
+const dateOkay = value => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(Date.parse(value)) && new Date(value).toISOString().slice(0,10) === value;
+export function validateLead(input) {
+  const name=clean(input.name), business=clean(input.business), phone=clean(input.phone,24);
+  const amount=Number(input.amount ?? 0);
+  if(!name || !business) throw Error('Name and business are required.');
+  if(!stages.includes(input.stage)) throw Error('Invalid stage.');
+  if(!Number.isFinite(amount)||amount<0||amount>1e12) throw Error('Enter a valid non-negative deal value.');
+  if(input.followUp && !dateOkay(input.followUp)) throw Error('Invalid follow-up date.');
+  return {id:clean(input.id,64)||newId(),name,business,phone,stage:input.stage,amount,followUp:input.followUp||'',notes:clean(input.notes,1000)};
+}
+export function validateEmployee(input) {
+  const name=clean(input.name), role=clean(input.role);
+  if(!name || !role) throw Error('Employee name and role required.');
+  return {id:clean(input.id,64)||newId(),name,role};
+}
+export function validateAttendance(input, employees){
+  if(!employees.some(e=>e.id===input.employeeId)||!dateOkay(input.date)||!['Present','Absent','Leave'].includes(input.status)) throw Error('Invalid attendance entry.');
+  return {employeeId:input.employeeId,date:input.date,status:input.status};
+}
+export function sanitizeDatabase(input){
+  if(!input||input.version!==1||!Array.isArray(input.leads)||!Array.isArray(input.employees)||!Array.isArray(input.attendance)) throw Error('Invalid backup format.');
+  if(input.leads.length>5000||input.employees.length>1000||input.attendance.length>50000) throw Error('Backup too large.');
+  const leads=input.leads.map(validateLead), employees=input.employees.map(validateEmployee);
+  if(new Set(leads.map(x=>x.id)).size!==leads.length||new Set(employees.map(x=>x.id)).size!==employees.length) throw Error('Duplicate records.');
+  const attendance=input.attendance.map(a=>validateAttendance(a,employees));
+  if(new Set(attendance.map(a=>a.employeeId+'|'+a.date)).size!==attendance.length) throw Error('Duplicate attendance entries.');
+  return {version:1,leads,employees,attendance};
+}
+export function metrics(db, date=today()){
+  const active=db.leads.filter(x=>!['Won','Lost'].includes(x.stage));
+  const won=db.leads.filter(x=>x.stage==='Won');
+  return {active:active.length,pipeline:active.reduce((a,x)=>a+x.amount,0),won:won.reduce((a,x)=>a+x.amount,0),due:active.filter(x=>x.followUp&&x.followUp<=date).length};
+}
+export function csv(leads){
+  const escape = value => {
+    let v=String(value??'');
+    if (/^[\s\u0000-\u001f]*[=+\-@]/.test(v)) v="'"+v;
+    return '"'+v.replaceAll('"','""')+'"';
+  };
+  const fields=['name','business','phone','stage','amount','followUp','notes'];
+  return [fields.join(','),...leads.map(l=>fields.map(f=>escape(l[f])).join(','))].join('\r\n');
+}
+export function demo(){
+ return {version:1,leads:[
+ {id:'demo-1',name:'Asha Demo',business:'Sample Retail Shop',phone:'',stage:'New',amount:12000,followUp:today(),notes:'Illustrative data only'},
+ {id:'demo-2',name:'Ravi Demo',business:'Sample Repair Center',phone:'',stage:'Qualified',amount:25000,followUp:'',notes:'Discuss onboarding'},
+ {id:'demo-3',name:'Meera Demo',business:'Sample Studio',phone:'',stage:'Won',amount:8000,followUp:'',notes:'Illustrative deal'},
+ {id:'demo-4',name:'Sam Demo',business:'Sample Supplies',phone:'',stage:'Contacted',amount:15000,followUp:today(),notes:'Follow up'}],
+ employees:[{id:'employee-demo',name:'Team Member Demo',role:'Sales'}],attendance:[]};
+}

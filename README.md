@@ -1,1 +1,36 @@
-# ai-dost-opencrm
+# AI Dost OpenCRM — Community Edition
+**Version 0.1.0 | private pre-release | independent prototype**
+
+A no-dependency browser-based CRM for small businesses and independent developers. It is a new implementation, not a copy of the existing commercial AutoTrack CRM. All initial sample records are fictional.
+
+## Quick start
+Requires Python 3 and a modern browser. Unzip this package, open a terminal in the extracted directory, and run:
+```sh
+python3 -m http.server 8080 --bind 127.0.0.1
+```
+Open http://127.0.0.1:8080. No API key, paid service, installation or account is needed. To run model tests using Node 22+:
+```sh
+npm test
+```
+
+## Features
+- Lead creation, editing, removal, search, pipeline stage filters, deal values and due follow-ups.
+- Dashboard with open leads, open pipeline value, won deal value and follow-up counts.
+- Employee records and date-based attendance.
+- Local browser persistence, CSV export, JSON backup/restore, and clear/reset controls.
+- Responsive orange/charcoal UI.
+
+## Privacy and scope
+This early prototype is for synthetic or non-sensitive test data only. Storage is local to your browser profile and origin. It is not encrypted and does not provide authentication, multi-user access, tenant isolation, server backups, GPS, or cloud sync. CSV and JSON exports contain data in plain text. Do not use for live client or employee records. Clearing browser storage deletes local records; keep manual backups of test data.
+
+## Status and roadmap
+1. Validate current workflow with genuine volunteer testers and document feedback.
+2. Add Hindi/English localization, accessibility testing and usability improvements.
+3. Design a production backend with role-based access, tenant isolation, backup/restore and audit logs; independently test it.
+4. Obtain owner approval of licensing and publish a separate repository only after a security review.
+5. Maintain issues, contributions, releases and community documentation if the project is officially released.
+
+## Contributing and licensing
+This is a private pre-release. See CONTRIBUTING.md and SECURITY.md for the proposed process. The project owner must approve the repository and license before any public release. No license grant is being made by this private package. A choice such as MIT or Apache-2.0 can be evaluated with the owner. Do not claim public usage, adoption or third-party contributions before they occur.
+
+The OpenAI Codex for Open Source program does not guarantee acceptance, and this private pre-release is not eligible for submission as a public open-source repository.
