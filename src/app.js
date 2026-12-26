@@ -1,6 +1,7 @@
 import {stages,today,validateLead,validateEmployee,validateAttendance,sanitizeDatabase,metrics,csv,demo} from './model.js';
 import {translate,normalizeLanguage} from './i18n.js';
 import {databaseKey,loadWorkspace,saveWorkspace} from './storage.js';
+import {renderTable} from './table.js';
 const $=s=>document.querySelector(s), key=databaseKey, languageKey='aidost-opencrm-language';
 let language='en';
 try{language=normalizeLanguage(localStorage.getItem(languageKey));}catch{}
@@ -15,7 +16,7 @@ function money(n){return new Intl.NumberFormat('en-IN',{style:'currency',currenc
 function card(label,value){const c=el('div','card');c.append(el('span','metric-label',t(label)),el('div','metric',value));return c;}
 function panel(title){const c=el('div','card');c.append(el('h2','',t(title)));return c;}
 function download(name,data,type){const u=URL.createObjectURL(new Blob([data],{type}));const a=el('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);}
-function table(heads,rows){const wrap=el('div','table-wrap'),t=el('table'),thead=el('thead'),tr=el('tr');heads.forEach(h=>{const th=el('th','',t(h));th.scope='col';tr.append(th);});thead.append(tr);t.append(thead);const body=el('tbody');rows.forEach(row=>{const r=el('tr');row.forEach(x=>{const td=el('td');td.append(x instanceof Node?x:document.createTextNode(String(x)));r.append(td);});body.append(r);});t.append(body);wrap.append(t);return wrap;}
+function table(heads,rows){return renderTable(heads,rows,t);}
 function stagePill(stage){return el('span','pill '+stage.toLowerCase(),t(stage));}
 function nav(v){view=v;search='';filter='All';status('');render();}
 document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>nav(b.dataset.view)));

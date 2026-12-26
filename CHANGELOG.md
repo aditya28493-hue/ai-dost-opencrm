@@ -1,4 +1,6 @@
 # Changelog
+## 0.3.1 — Private browser QA
+Fixed translated table runtime bug; added regression coverage, responsive 2×2 mobile navigation and documented actual Chrome desktop/phone/tablet-width QA.
 ## Licensing update — private v0.3.0
 Owner-approved MIT License for Community Edition only. Repository visibility remains private. No application submission or public release.
 ## 0.3.0 — Private prototype

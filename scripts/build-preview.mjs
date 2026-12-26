@@ -4,7 +4,7 @@ import {createHash} from 'node:crypto';
 import {resolve} from 'node:path';
 const root=new URL('../',import.meta.url);
 const read=path=>readFileSync(new URL(path,root),'utf8');
-const code=['src/model.js','src/i18n.js','src/storage.js','src/app.js'].map(path=>
+const code=['src/model.js','src/i18n.js','src/storage.js','src/table.js','src/app.js'].map(path=>
  read(path).replace(/^import[^\n]+\n/gm,'').replace(/^export\s+/gm,'')
 ).join('\n');
 const script='(()=>{\n"use strict";\n'+code.replace("const databaseKey='aidost-opencrm-v1'","const databaseKey='aidost-opencrm-portable-v1'").replace("languageKey='aidost-opencrm-language'","languageKey='aidost-opencrm-portable-language'")+'\n})();';

@@ -42,7 +42,7 @@ export const hindi = Object.freeze({
   'Backup too large.':'बैकअप बहुत बड़ा है।','Duplicate records.':'डुप्लिकेट रिकॉर्ड।','Missing or invalid record ID.':'रिकॉर्ड ID गायब या अमान्य है।','Data could not be saved.':'डेटा सेव नहीं हो सका।',
   'Duplicate attendance entries.':'डुप्लिकेट उपस्थिति रिकॉर्ड।','Save failed: ':'सेव नहीं हुआ: ',
   'Import failed: ':'इम्पोर्ट नहीं हुआ: ','Local data could not be read; sample data loaded.':'लोकल डेटा नहीं पढ़ा जा सका; डेमो डेटा लोड हुआ।',
-  'Skip to main content':'मुख्य सामग्री पर जाएँ','Community preview · v0.3':'कम्युनिटी प्रीव्यू · v0.3',
+  'Skip to main content':'मुख्य सामग्री पर जाएँ','Community preview · v0.3.1':'कम्युनिटी प्रीव्यू · v0.3.1',
   'Secure random IDs unavailable.':'सुरक्षित रिकॉर्ड ID उपलब्ध नहीं है।','Recovery required before saving.':'सेव करने से पहले डेटा रिकवरी आवश्यक है।',
   'Existing saved data could not be read. Export the original data from Settings before replacing it.':'पुराना डेटा नहीं पढ़ा जा सका। बदलने से पहले सेटिंग से मूल डेटा डाउनलोड करें।',
   'Browser storage is unavailable. Changes may not be saved.':'ब्राउज़र स्टोरेज उपलब्ध नहीं है। बदलाव सेव नहीं हो सकते।',
