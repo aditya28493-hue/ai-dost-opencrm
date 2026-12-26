@@ -1,4 +1,6 @@
 # Changelog
+## 0.3.1 — Community beta release preparation
+Owner approved public release of the independent Community Edition only. Documentation clarifies beta limitations, volunteer contributions and security reporting. No production deployment.
 ## 0.3.1 — Private browser QA
 Fixed translated table runtime bug; added regression coverage, responsive 2×2 mobile navigation and documented actual Chrome desktop/phone/tablet-width QA.
 ## Licensing update — private v0.3.0

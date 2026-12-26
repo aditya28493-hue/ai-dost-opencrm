@@ -1,4 +1,4 @@
-# Private pre-release checklist
+# Community beta release checklist
 ## Manual browser acceptance (core Chrome flows passed; remaining cases below)
 The generated portable HTML can be opened directly; use the loopback server for reliable storage persistence. Test only fictional data.
 Run the private app locally and test desktop and mobile widths (390px/768px/1440px).
@@ -15,7 +15,8 @@ Run the private app locally and test desktop and mobile widths (390px/768px/1440
 - Confirm all app requests remain local and no confidential records enter the demo.
 ## Before public release
 - [x] Owner approved MIT licensing for this Community Edition only; LICENSE and package metadata added.
-- Review security limitations, repository files and full Git history for sensitive information.
-- Obtain explicit approval to change visibility. Until then, keep repository private.
-- Invite genuine volunteer testing only after permission. Document actual feedback and fixes; never manufacture stars, forks, usage, or contributions.
-- Treat open-source program application as a separate decision. Verify published project, real maintenance and ecosystem value; no guarantee of selection.
+- [x] Reviewed available six commit diffs and checked current code for common credential patterns; no matches found. This is not a comprehensive independent security audit.
+- [x] Owner explicitly approved public release of this standalone Community Edition only.
+- [ ] Verify public visibility after the setting is updated.
+- Welcome genuine volunteer testing; document actual feedback and fixes. No stars, forks, usage or contributions are claimed before they occur.
+- Any external application remains a separate owner decision.

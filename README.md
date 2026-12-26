@@ -1,5 +1,5 @@
 # AI Dost OpenCRM — Community Edition
-**Version 0.3.1 | private pre-release | independent prototype**
+**Version 0.3.1 | community beta | independent prototype (not production-ready)**
 
 A no-dependency browser-based CRM for small businesses and independent developers. It is a new implementation, not a copy of the existing commercial AutoTrack CRM. All initial sample records are fictional.
 
@@ -14,7 +14,7 @@ npm test
 ```
 
 ## Offline browser test
-Run `node scripts/build-preview.mjs` to create a single local HTML preview. Open it in your browser (do not host it publicly). It has a separate local storage key and only synthetic examples. Some browsers restrict file URL storage; for reliable persistence use the loopback server above. Core Chrome workflows and responsive phone/tablet viewport checks are documented in [TEST-REPORT.md](TEST-REPORT.md). Physical-device and full accessibility testing remain pending.
+Run `node scripts/build-preview.mjs` to create a single local HTML preview. Open it in your browser. For testing, use the local loopback server rather than deployments with real client data. It has a separate local storage key and only synthetic examples. Some browsers restrict file URL storage; for reliable persistence use the loopback server above. Core Chrome workflows and responsive phone/tablet viewport checks are documented in [TEST-REPORT.md](TEST-REPORT.md). Physical-device and full accessibility testing remain pending.
 
 ## Features
 - Lead creation, editing, removal, search, pipeline stage filters, deal values and due follow-ups.
@@ -31,10 +31,9 @@ This early prototype is for synthetic or non-sensitive test data only. Storage i
 1. Validate current workflow with genuine volunteer testers and document feedback.
 2. Validate Hindi/English translations with native speakers and complete browser accessibility and usability testing.
 3. Design a production backend with role-based access, tenant isolation, backup/restore and audit logs; independently test it.
-4. MIT licensing has been approved by the owner. Obtain separate approval before any change to repository visibility. Complete the browser and security review first.
-5. Maintain issues, contributions, releases and community documentation if the project is officially released.
+4. The maintainer approved an MIT-licensed public beta of this standalone Community Edition. Complete the remaining browser/accessibility and security checks before any production release.
+5. Welcome genuine test feedback and contributions; maintain issues, fixes, changelogs and community documentation.
 
 ## Contributing and licensing
-The Community Edition code in this repository is licensed under the [MIT License](LICENSE), copyright Aditya Raj, 2026. This license applies only to the Community Edition, not to the separate commercial AutoTrack CRM, AI Dost website, client data or other repositories. The repository remains private until the owner separately authorizes a public release; the project has not been publicly released. See CONTRIBUTING.md and SECURITY.md for the proposed process. Do not claim public usage, adoption or third-party contributions before they occur.
+The Community Edition code in this repository is licensed under the [MIT License](LICENSE), copyright Aditya Raj, 2026. This license applies only to the Community Edition, not to the separate commercial AutoTrack CRM, AI Dost website, client data or other repositories. The owner has approved this beta for public release. See [CONTRIBUTING.md](CONTRIBUTING.md) for volunteer testing and contribution guidelines, and [SECURITY.md](SECURITY.md) for security limitations and reporting guidance. The project is new; no adoption or external contributions are claimed.
 
-The OpenAI Codex for Open Source program does not guarantee acceptance, and this private pre-release is not eligible for submission as a public open-source repository.
