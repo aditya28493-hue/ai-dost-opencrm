@@ -10,7 +10,7 @@ Run the private app locally and test desktop and mobile widths (390px/768px/1440
 - Check keyboard navigation, focus, screen reader labels, modal escape, high contrast, and no horizontal overflow.
 - Confirm all app requests remain local and no confidential records enter the demo.
 ## Before public release
-- Review license options and obtain the owner's explicit approval. No license is granted by this private preview.
+- [x] Owner approved MIT licensing for this Community Edition only; LICENSE and package metadata added.
 - Review security limitations, repository files and full Git history for sensitive information.
 - Obtain explicit approval to change visibility. Until then, keep repository private.
 - Invite genuine volunteer testing only after permission. Document actual feedback and fixes; never manufacture stars, forks, usage, or contributions.

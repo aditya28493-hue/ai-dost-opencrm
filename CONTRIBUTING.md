@@ -4,4 +4,4 @@
 - Keep contributions small; add a test for validation and business logic changes.
 - Run `npm test` and manually check the relevant UI flow.
 - Document your change and any trade-offs. Maintainer review is required before merge.
-- Do not publish or distribute the private pre-release without the owner's approval.
+- This repository remains private; changes to its visibility and official releases require the owner's separate approval. The MIT License governs use of the Community Edition code.

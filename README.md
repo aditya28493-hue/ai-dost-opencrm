@@ -31,10 +31,10 @@ This early prototype is for synthetic or non-sensitive test data only. Storage i
 1. Validate current workflow with genuine volunteer testers and document feedback.
 2. Validate Hindi/English translations with native speakers and complete browser accessibility and usability testing.
 3. Design a production backend with role-based access, tenant isolation, backup/restore and audit logs; independently test it.
-4. Obtain owner approval of licensing and publish a separate repository only after a security review.
+4. MIT licensing has been approved by the owner. Obtain separate approval before any change to repository visibility. Complete the browser and security review first.
 5. Maintain issues, contributions, releases and community documentation if the project is officially released.
 
 ## Contributing and licensing
-This is a private pre-release. See CONTRIBUTING.md and SECURITY.md for the proposed process. The project owner must approve the repository and license before any public release. No license grant is being made by this private package. A choice such as MIT or Apache-2.0 can be evaluated with the owner. Do not claim public usage, adoption or third-party contributions before they occur.
+The Community Edition code in this repository is licensed under the [MIT License](LICENSE), copyright Aditya Raj, 2026. This license applies only to the Community Edition, not to the separate commercial AutoTrack CRM, AI Dost website, client data or other repositories. The repository remains private until the owner separately authorizes a public release; the project has not been publicly released. See CONTRIBUTING.md and SECURITY.md for the proposed process. Do not claim public usage, adoption or third-party contributions before they occur.
 
 The OpenAI Codex for Open Source program does not guarantee acceptance, and this private pre-release is not eligible for submission as a public open-source repository.

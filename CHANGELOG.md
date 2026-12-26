@@ -1,4 +1,6 @@
 # Changelog
+## Licensing update — private v0.3.0
+Owner-approved MIT License for Community Edition only. Repository visibility remains private. No application submission or public release.
 ## 0.3.0 — Private prototype
 Corrupted storage recovery, preserved original-data export, guarded saves, numeric validation, secure ID fallback, offline private browser-test bundle, and regression tests.
 ## 0.2.0 — Private prototype
