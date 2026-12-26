@@ -5,10 +5,10 @@ This prototype is intentionally local-only, unencrypted, single-browser storage,
 ## Current safeguards
 - No external service, API key, network data transfer or third-party dependency.
 - User-supplied text is inserted using textContent, not HTML interpolation.
-- Schema checks and size limits for backup imports; duplicate and orphan record rejection.
+- Schema checks and size limits for backup imports; duplicate, missing/invalid identity and orphan record rejection.
 - Confirmation for destructive operations.
 - CSV formula prefix protection; treat exported data as untrusted in spreadsheet software.
 - Restrictive page Content Security Policy; run on loopback only.
 
 ## Before public release
-Review every file, dependency, secret, and any Git history. Never copy the commercial CRM database, customer data, deployment secrets, configurations or private repository history. Perform browser and accessibility tests. Document a vulnerability reporting route. Review licensing and author permissions. Production multi-tenant security is not implemented in this build.
+Review every file, dependency, secret, and any Git history. Never copy the commercial CRM database, customer data, deployment secrets, configurations or private repository history. Perform real browser and accessibility tests; no independent penetration test has been performed. Document a vulnerability reporting route. Review licensing and author permissions. Production multi-tenant security is not implemented in this build.

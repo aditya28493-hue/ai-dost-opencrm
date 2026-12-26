@@ -1,5 +1,5 @@
 # AI Dost OpenCRM — Community Edition
-**Version 0.1.0 | private pre-release | independent prototype**
+**Version 0.2.0 | private pre-release | independent prototype**
 
 A no-dependency browser-based CRM for small businesses and independent developers. It is a new implementation, not a copy of the existing commercial AutoTrack CRM. All initial sample records are fictional.
 
@@ -18,14 +18,15 @@ npm test
 - Dashboard with open leads, open pipeline value, won deal value and follow-up counts.
 - Employee records and date-based attendance.
 - Local browser persistence, CSV export, JSON backup/restore, and clear/reset controls.
-- Responsive orange/charcoal UI.
+- Responsive orange/charcoal UI, English/Hindi interface switch, and keyboard navigation landmarks.
+- Language preference is saved locally; exports keep stable English field names for compatibility.
 
 ## Privacy and scope
 This early prototype is for synthetic or non-sensitive test data only. Storage is local to your browser profile and origin. It is not encrypted and does not provide authentication, multi-user access, tenant isolation, server backups, GPS, or cloud sync. CSV and JSON exports contain data in plain text. Do not use for live client or employee records. Clearing browser storage deletes local records; keep manual backups of test data.
 
 ## Status and roadmap
 1. Validate current workflow with genuine volunteer testers and document feedback.
-2. Add Hindi/English localization, accessibility testing and usability improvements.
+2. Validate Hindi/English translations with native speakers and complete browser accessibility and usability testing.
 3. Design a production backend with role-based access, tenant isolation, backup/restore and audit logs; independently test it.
 4. Obtain owner approval of licensing and publish a separate repository only after a security review.
 5. Maintain issues, contributions, releases and community documentation if the project is officially released.

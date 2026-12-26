@@ -1,7 +1,7 @@
 export const stages = ['New','Contacted','Qualified','Won','Lost'];
-export const today = () => new Date().toLocaleDateString('en-CA');
+export const today = (date=new Date()) => [date.getFullYear(),String(date.getMonth()+1).padStart(2,'0'),String(date.getDate()).padStart(2,'0')].join('-');
 export const newId = () => globalThis.crypto.randomUUID();
-const clean = (value, max=120) => String(value ?? '').trim().slice(0,max);
+const clean = (value, max=120) => typeof value==='string'?value.trim().slice(0,max):'';
 const dateOkay = value => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(Date.parse(value)) && new Date(value).toISOString().slice(0,10) === value;
 export function validateLead(input) {
   const name=clean(input.name), business=clean(input.business), phone=clean(input.phone,24);
@@ -24,6 +24,7 @@ export function validateAttendance(input, employees){
 export function sanitizeDatabase(input){
   if(!input||input.version!==1||!Array.isArray(input.leads)||!Array.isArray(input.employees)||!Array.isArray(input.attendance)) throw Error('Invalid backup format.');
   if(input.leads.length>5000||input.employees.length>1000||input.attendance.length>50000) throw Error('Backup too large.');
+  if([...input.leads,...input.employees].some(x=>!x||typeof x.id!=='string'||!x.id.trim()||x.id.length>64)) throw Error('Missing or invalid record ID.');
   const leads=input.leads.map(validateLead), employees=input.employees.map(validateEmployee);
   if(new Set(leads.map(x=>x.id)).size!==leads.length||new Set(employees.map(x=>x.id)).size!==employees.length) throw Error('Duplicate records.');
   const attendance=input.attendance.map(a=>validateAttendance(a,employees));
@@ -38,7 +39,7 @@ export function metrics(db, date=today()){
 export function csv(leads){
   const escape = value => {
     let v=String(value??'');
-    if (/^[\s\u0000-\u001f]*[=+\-@]/.test(v)) v="'"+v;
+    if (/^[\s\u0000-\u001f]*[=+\-@]|^[\t\r\n]/.test(v)) v="'"+v;
     return '"'+v.replaceAll('"','""')+'"';
   };
   const fields=['name','business','phone','stage','amount','followUp','notes'];
